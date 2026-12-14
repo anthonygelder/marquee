@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Marquee
 
-## Getting Started
+A small web app that pulls movies from [The Movie Database (TMDB)](https://www.themoviedb.org/) and shows them in a grid of cards.
 
-First, run the development server:
+Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+You need Node.js 20 or newer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy the example env file and add the TMDB API key:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   cp .env.example .env.local
+   ```
 
-## Learn More
+   Then set `TMDB_API_KEY` in `.env.local`. The key is only read on the server, so it never reaches the browser.
 
-To learn more about Next.js, take a look at the following resources:
+2. Install and start:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm i && npm start
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Script          | What it does                                   |
+| --------------- | ---------------------------------------------- |
+| `npm start`     | Starts the dev server (same as `npm run dev`)  |
+| `npm run build` | Builds the app for production                  |
+| `npm run serve` | Serves the production build                    |
+| `npm run lint`  | Runs ESLint                                    |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm start` runs the dev server so the project works with `npm i && npm start` and no build step.
+
+## Decisions
+
+_To be filled in: filter, sort, card layout, and what I'd do next with more time._
