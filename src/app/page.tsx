@@ -4,7 +4,7 @@ import MovieCard from "@/components/MovieCard";
 import Controls from "@/components/Controls";
 
 type SortKey = "rating" | "newest" | "title";
-type Layout = "rated" | "uniform";
+type Layout = "rated" | "uniform" | "swipe";
 type SearchParams = PageProps<"/">["searchParams"];
 
 const GRID_CLASS = "grid grid-flow-dense grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5";
@@ -58,6 +58,8 @@ async function MovieResults({ searchParams }: { searchParams: SearchParams }) {
       <Controls genre={genre} sort={sort} layout={layout} />
       {movies.length === 0 ? (
         <p className="text-zinc-600 dark:text-zinc-400">No movies found for this genre.</p>
+      ) : layout === "swipe" ? (
+        <SwipeRow movies={movies} />
       ) : (
         <div className={GRID_CLASS}>
           {movies.map((movie) => (
@@ -66,5 +68,17 @@ async function MovieResults({ searchParams }: { searchParams: SearchParams }) {
         </div>
       )}
     </>
+  );
+}
+
+function SwipeRow({ movies }: { movies: Movie[] }) {
+  return (
+    <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 py-4">
+      {movies.map((movie) => (
+        <div key={movie.id} className="w-64 shrink-0 snap-center sm:w-72">
+          <MovieCard movie={movie} sized={false} />
+        </div>
+      ))}
+    </div>
   );
 }

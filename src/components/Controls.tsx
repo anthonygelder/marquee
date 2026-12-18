@@ -21,6 +21,7 @@ const SORTS = [
 const LAYOUTS = [
   { value: "rated", label: "Size by rating" },
   { value: "uniform", label: "Uniform grid" },
+  { value: "swipe", label: "Swipe row" },
 ];
 
 type ControlsProps = {
