@@ -64,7 +64,7 @@ export default function SwipeStack({ movies }: SwipeStackProps) {
         {index + 1} of {movies.length}. Drag the card left or right.
       </p>
 
-      <div className="grid w-64 sm:w-72">
+      <div className="grid w-64 grid-cols-1 sm:w-72">
         {visible
           .map((movie, depth) => {
             const isTop = depth === 0;
@@ -75,7 +75,7 @@ export default function SwipeStack({ movies }: SwipeStackProps) {
             return (
               <div
                 key={movie.id}
-                className={`col-start-1 row-start-1 select-none ${isTop ? "cursor-grab touch-none active:cursor-grabbing" : "pointer-events-none"}`}
+                className={`col-start-1 row-start-1 min-w-0 select-none ${isTop ? "cursor-grab touch-none active:cursor-grabbing" : "pointer-events-none"}`}
                 style={{
                   transform,
                   zIndex: 10 - depth,
