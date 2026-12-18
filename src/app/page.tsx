@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getMovies, type Movie } from "@/lib/tmdb";
 import MovieCard from "@/components/MovieCard";
 import Controls from "@/components/Controls";
+import SwipeStack from "@/components/SwipeStack";
 
 type SortKey = "rating" | "newest" | "title";
 type Layout = "rated" | "uniform" | "swipe";
@@ -59,7 +60,7 @@ async function MovieResults({ searchParams }: { searchParams: SearchParams }) {
       {movies.length === 0 ? (
         <p className="text-zinc-600 dark:text-zinc-400">No movies found for this genre.</p>
       ) : layout === "swipe" ? (
-        <SwipeRow movies={movies} />
+        <SwipeStack movies={movies} />
       ) : (
         <div className={GRID_CLASS}>
           {movies.map((movie) => (
@@ -71,14 +72,3 @@ async function MovieResults({ searchParams }: { searchParams: SearchParams }) {
   );
 }
 
-function SwipeRow({ movies }: { movies: Movie[] }) {
-  return (
-    <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 py-4">
-      {movies.map((movie) => (
-        <div key={movie.id} className="w-64 shrink-0 snap-center sm:w-72">
-          <MovieCard movie={movie} sized={false} />
-        </div>
-      ))}
-    </div>
-  );
-}
