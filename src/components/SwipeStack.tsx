@@ -70,7 +70,7 @@ export default function SwipeStack({ movies }: SwipeStackProps) {
             const isTop = depth === 0;
             const transform = isTop
               ? `translateX(${dragX}px) rotate(${dragX / 15}deg)`
-              : `translateY(${depth * 14}px) scale(${1 - depth * 0.05})`;
+              : `translateY(${depth * 10}px)`;
 
             return (
               <div
