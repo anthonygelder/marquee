@@ -46,4 +46,11 @@ You need Node.js 20 or newer.
 
 ## Decisions
 
-_To be filled in: filter, sort, card layout, and what I'd do next with more time._
+- **Next.js App Router:** it's the stack SimpleClosure uses. TMDB is called from a server component, so the API key never reaches the browser.
+- **Filter in the request, sort after:** genre goes into the TMDB request (`with_genres`), as the brief asked. Sorting happens after the fetch, because it only reorders the 20 movies already loaded.
+- **Only movies with 100+ votes:** without it, obscure titles with one 10/10 vote float to the top of "Highest rated".
+- **URL as state:** genre, sort and layout live in the query string, so any view can be shared, bookmarked or linked from a campaign.
+- **Caching:** results are cached for an hour with Next's `"use cache"`, since discover results change slowly and this keeps repeat visits fast.
+- **Tailwind:** fast to build with in a few hours, and every style sits next to the markup it affects.
+- **Plain img tag instead of next/image:** fine for 20 posters from TMDB's CDN. In a real app I'd switch to next/image for sizing and lazy loading.
+- **What I'd do next:** pagination or infinite scroll, a search box, tests for the sort and URL handling, and tracking which filters and layouts people actually use.
