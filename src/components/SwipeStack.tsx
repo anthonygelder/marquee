@@ -88,7 +88,7 @@ export default function SwipeStack({ movies }: SwipeStackProps) {
                 onPointerCancel={isTop ? onPointerUp : undefined}
                 onDragStart={(e) => e.preventDefault()}
               >
-                <MovieCard movie={movie} sized={false} />
+                <MovieCard movie={movie} sized={false} grow={false} />
               </div>
             );
           })

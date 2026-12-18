@@ -5,9 +5,10 @@ const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
 type MovieCardProps = {
   movie: Movie;
   sized: boolean;
+  grow?: boolean;
 };
 
-export default function MovieCard({ movie, sized }: MovieCardProps) {
+export default function MovieCard({ movie, sized, grow = true }: MovieCardProps) {
   const posterUrl = movie.poster_path ? `${IMAGE_BASE}${movie.poster_path}` : null;
   const year = movie.release_date.slice(0, 4);
   const big = sized && movie.vote_average >= 8;
@@ -15,9 +16,9 @@ export default function MovieCard({ movie, sized }: MovieCardProps) {
   return (
     <article
       tabIndex={0}
-      className={`group relative overflow-hidden rounded-lg bg-zinc-900 shadow transition duration-200 hover:z-10 hover:scale-105 hover:shadow-xl focus-visible:z-10 focus-visible:scale-105 ${
-        big ? "col-span-2 row-span-2" : ""
-      }`}
+      className={`group relative overflow-hidden rounded-lg bg-zinc-900 shadow transition duration-200 hover:z-10 hover:shadow-xl focus-visible:z-10 ${
+        grow ? "hover:scale-105 focus-visible:scale-105" : ""
+      } ${big ? "col-span-2 row-span-2" : ""}`}
     >
       {posterUrl ? (
         <img
