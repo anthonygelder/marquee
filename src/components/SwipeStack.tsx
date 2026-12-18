@@ -98,12 +98,13 @@ export default function SwipeStack({ movies }: SwipeStackProps) {
       <div className="mt-4 flex gap-3">
         <button
           onClick={goBack}
+          disabled={leaving}
           className="rounded-md border border-zinc-300 px-4 py-2 text-sm transition hover:bg-zinc-100 active:scale-95 dark:border-zinc-700 dark:hover:bg-zinc-800"
         >
           ← Back
         </button>
         <button
-          onClick={() => flyAway(-1)}
+          onClick={() => flyAway(1)}
           disabled={leaving}
           className="rounded-md bg-zinc-900 px-4 py-2 text-sm text-white transition hover:bg-zinc-700 active:scale-95 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
         >

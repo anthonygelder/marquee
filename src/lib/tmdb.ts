@@ -26,6 +26,7 @@ export async function getMovies(genre: string): Promise<Movie[]> {
 
   const url = new URL("https://api.themoviedb.org/3/discover/movie");
   url.searchParams.set("api_key", apiKey);
+  url.searchParams.set("page", "1");
   url.searchParams.set("with_genres", genre);
   url.searchParams.set("vote_count.gte", "100");
 

@@ -60,7 +60,7 @@ async function MovieResults({ searchParams }: { searchParams: SearchParams }) {
       {movies.length === 0 ? (
         <p className="text-zinc-600 dark:text-zinc-400">No movies found for this genre.</p>
       ) : layout === "swipe" ? (
-        <SwipeStack movies={movies} />
+        <SwipeStack key={`${genre}-${sort}`} movies={movies} />
       ) : (
         <div className={GRID_CLASS}>
           {movies.map((movie) => (

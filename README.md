@@ -4,6 +4,15 @@ A small web app that pulls movies from [The Movie Database (TMDB)](https://www.t
 
 Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 
+## What it does
+
+- Fetches page 1 of TMDB's `/discover/movie`, filtered by genre in the API request (`with_genres`), and only movies with at least 100 votes.
+- Sorts the results by rating, release date or title.
+- Shows each movie as a card with its poster, title, rating and year. Hovering or tabbing to a card zooms it and shows the plot.
+- Genre, sort and layout live in the URL (for example `/?genre=28&sort=newest&layout=uniform`), so any view can be shared or bookmarked.
+- Three layouts: a grid where movies rated 8 or higher get bigger cards, a uniform grid, and a swipe stack you can drag through one card at a time.
+- A loading skeleton while movies load, and an error page if TMDB can't be reached or the key is missing.
+
 ## Setup
 
 You need Node.js 20 or newer.
